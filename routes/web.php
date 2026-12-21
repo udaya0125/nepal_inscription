@@ -14,6 +14,7 @@ use App\Http\Controllers\SubCategoryController;
 use App\Http\Controllers\PalaeographicalController;
 use App\Http\Controllers\ChildCategoryController;
 use App\Http\Controllers\MallalekhaController;
+use App\Http\Controllers\ManuscriptController;
 
 // Route::get('/', function () {
 //     return Inertia::render('Welcome', [
@@ -203,7 +204,16 @@ Route::middleware('auth')->group(function () {
     Route::put('/ourmallalekha/{id}', [MallalekhaController ::class, 'update'])->name('ourmallalekha.update');
     Route::delete('/ourmallalekha/{id}', [MallalekhaController ::class, 'destroy'])->name('ourmallalekha.destroy');
     Route::delete('mallalekha/image/{imageId}', [MallalekhaController::class, 'destroyImage'])->name('ourmallalekha.image.destroy');
+    
+    Route::get('/manuscripts-artefacts', function () {
+        return Inertia::render('AdminPages/Manuscripts');
+    });
 
+
+    Route::get('/ourmanuscripts', [ManuscriptController::class, 'index'])->name('ourmanuscripts.index');
+    Route::post('/ourmanuscripts', [ManuscriptController::class, 'store'])->name('ourmanuscripts.store');
+    Route::put('/ourmanuscripts/{id}', [ManuscriptController::class, 'update'])->name('ourmanuscripts.update');
+    Route::delete('/ourmanuscripts/{id}', [ManuscriptController::class, 'destroy'])->name('ourmanuscripts.destroy');
 
 });
 

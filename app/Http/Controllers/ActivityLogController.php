@@ -31,10 +31,23 @@ class ActivityLogController extends Controller
     //     return view('activity-logs.index', compact('activityLogs'));
     // }
 
+    // public function index()
+    // {
+    //     // Fetch all logs, latest first
+    //     $logs = ActivityLog::latest()->get();
+
+    //     return response()->json([
+    //         'success' => true,
+    //         'data' => $logs,
+    //     ]);
+    // }
+
+ /**
+     * Display the activity logs (latest first, 10 per page).
+     */
     public function index()
     {
-        // Fetch all logs, latest first
-        $logs = ActivityLog::latest()->get();
+        $logs = ActivityLog::latest()->paginate(10);
 
         return response()->json([
             'success' => true,

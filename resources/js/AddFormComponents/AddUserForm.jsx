@@ -61,7 +61,7 @@ const AddUserForm = ({ onCreate, onClose }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 px-4 md:px-6 flex items-center justify-center bg-black/40">
+        <div className="fixed inset-0 z-50 px-4 md:px-6 backdrop-blur-sm  flex items-center justify-center bg-black/40">
             <div className="relative w-full max-w-2xl rounded-xl shadow-2xl bg-white">
                 <div className="p-6 text-gray-800">
                     <div className="flex justify-between items-center mb-6">

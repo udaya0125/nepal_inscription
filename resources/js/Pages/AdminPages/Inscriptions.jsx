@@ -1372,7 +1372,8 @@ const Inscriptions = () => {
                                                 <video
                                                     className="w-full h-auto max-h-[400px]"
                                                     controls
-                                                    src={`${imgurl}/${selectedInscription.video}`}
+                                                    // src={`${imgurl}/${selectedInscription.video}`}
+                                                    src={selectedInscription.video}
                                                 >
                                                     Your browser does not
                                                     support the video tag.

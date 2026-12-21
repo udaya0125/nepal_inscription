@@ -2242,7 +2242,7 @@ const EditInscriptionForm = ({
 
     return (
         <div
-            className={`fixed inset-0 z-50 px-4 md:px-6 flex items-center justify-center bg-black/40 ${showForm ? "block" : "hidden"}`}
+            className={`fixed inset-0 z-50 px-4 md:px-6 flex items-center backdrop-blur-sm  justify-center bg-black/40 ${showForm ? "block" : "hidden"}`}
         >
             <div className="relative w-full max-w-4xl h-[95vh] rounded-xl shadow-2xl bg-white">
                 {/* Content */}

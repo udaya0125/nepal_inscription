@@ -838,7 +838,7 @@ const EditPalaeographicalForm = ({
     const labelClass = "block text-sm font-medium text-gray-700 mb-1";
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm  flex items-center justify-center p-4 z-50">
             <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col">
                 {/* Header */}
                 <div className="flex justify-between items-center px-6 pt-6 pb-4 border-b border-gray-100 shrink-0">

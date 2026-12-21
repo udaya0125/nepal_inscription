@@ -63,3 +63,6 @@ Route::get('/user', function (Request $request) {
 
 
     Route::get('mallalekha/{slug}', [MallalekhaController::class, 'showBySlug']);
+
+
+    Route::get('/ourmanuscripts', [ManuscriptController::class, 'index']);
