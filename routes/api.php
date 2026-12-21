@@ -6,6 +6,7 @@ use App\Http\Controllers\InscriptionController;
 use App\Http\Controllers\PalaeographicalController;
 use App\Http\Controllers\SubCategoryController;
 use App\Http\Controllers\MallalekhaController;
+use App\Http\Controllers\ManuscriptController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -65,4 +66,4 @@ Route::get('/user', function (Request $request) {
     Route::get('mallalekha/{slug}', [MallalekhaController::class, 'showBySlug']);
 
 
-    Route::get('/ourmanuscripts', [ManuscriptController::class, 'index']);
+    Route::get('/ourmanuscripts', [ManuscriptController::class, 'indexShow']);

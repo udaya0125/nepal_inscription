@@ -9,16 +9,16 @@ use Illuminate\Support\Facades\Storage;
 
 class ManuscriptController extends Controller
 {
-    // // Display all manuscripts
-    // public function index()
-    // {
-    //     $manuscripts = Manuscript::latest()->get();
+    // Display all manuscripts
+    public function indexShow()
+    {
+        $manuscripts = Manuscript::latest()->get();
 
-    //     return response()->json([
-    //         'status' => true,
-    //         'manuscripts' => $manuscripts,
-    //     ]);
-    // }
+        return response()->json([
+            'status' => true,
+            'manuscripts' => $manuscripts,
+        ]);
+    }
 
     // Display all manuscripts with pagination
 
