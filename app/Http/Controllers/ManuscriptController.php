@@ -12,55 +12,31 @@ class ManuscriptController extends Controller
     // Display all manuscripts
     public function indexShow()
     {
-        $manuscripts = Manuscript::latest()->get();
-
         return response()->json([
             'status' => true,
-            'manuscripts' => $manuscripts,
+            'manuscripts' => Manuscript::latest()->get(),
         ]);
     }
 
-    // Display all manuscripts with pagination
-
-    //  public function index()
-    // {
-    //     $manuscripts = Manuscript::latest()->paginate(10);
-
-    //     return response()->json([
-    //         'status' => true,
-    //         'manuscripts' => $manuscripts,
-    //     ]);
-    // }
-
+    // Display manuscripts with pagination
     public function index(Request $request)
-{
-    $manuscripts = Manuscript::latest()->paginate($request->integer('per_page', 10));
-
-    return response()->json([
-        'status' => true,
-        'manuscripts' => $manuscripts,
-    ]);
-}
+    {
+        return response()->json([
+            'status' => true,
+            'manuscripts' => Manuscript::latest()->paginate($request->integer('per_page', 10)),
+        ]);
+    }
 
     // Store a new manuscript
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'beginning' => 'nullable|string',
-            'ending' => 'nullable|string',
-            'note' => 'nullable|string',
-            'status' => 'nullable|in:draft,published',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'subject' => 'nullable|string|max:255',
-            'collection' => 'nullable|string|max:255',
-            'script' => 'nullable|string|max:255',
-        ]);
+        $validated = $request->validate($this->rules());
+
+        // status column is not nullable
+        $validated['status'] = $validated['status'] ?? 'draft';
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')
-                ->store('manuscripts', 'public');
+            $validated['image'] = $request->file('image')->store('manuscripts', 'public');
         }
 
         $manuscript = Manuscript::create($validated);
@@ -77,29 +53,13 @@ class ManuscriptController extends Controller
     {
         $manuscript = Manuscript::findOrFail($id);
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'beginning' => 'nullable|string',
-            'ending' => 'nullable|string',
-            'note' => 'nullable|string',
-            'status' => 'nullable|in:draft,published',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'subject' => 'nullable|string|max:255',
-            'collection' => 'nullable|string|max:255',
-            'script' => 'nullable|string|max:255',
-        ]);
+        $validated = $request->validate($this->rules());
 
         if ($request->hasFile('image')) {
-
-            // Delete previous image
-            if ($manuscript->image && Storage::disk('public')->exists($manuscript->image)) {
-                Storage::disk('public')->delete($manuscript->image);
-            }
-
-            // Upload new image
-            $validated['image'] = $request->file('image')
-                ->store('manuscripts', 'public');
+            $this->deleteImage($manuscript);
+            $validated['image'] = $request->file('image')->store('manuscripts', 'public');
+        } else {
+            unset($validated['image']);
         }
 
         $manuscript->update($validated);
@@ -116,16 +76,47 @@ class ManuscriptController extends Controller
     {
         $manuscript = Manuscript::findOrFail($id);
 
-        // Delete associated image
-        if ($manuscript->image && Storage::disk('public')->exists($manuscript->image)) {
-            Storage::disk('public')->delete($manuscript->image);
-        }
-
+        $this->deleteImage($manuscript);
         $manuscript->delete();
 
         return response()->json([
             'status' => true,
             'message' => 'Manuscript deleted successfully.',
         ]);
+    }
+
+    private function rules(): array
+    {
+        $short = 'nullable|string|max:255';
+        $long = 'nullable|string';
+
+        return [
+            'title' => 'required|string|max:255',
+            'description' => $long,
+            'beginning' => $long,
+            'ending' => $long,
+            'note' => $long,
+            'colophon' => $long,
+            'status' => 'nullable|in:draft,published',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'subject' => $short,
+            'collection' => $short,
+            'script' => $short,
+            'writing_Support' => $short,
+            'dimensions' => $short,
+            'scribe' => $short,
+            'date' => $short,
+            'place_of_creation' => $short,
+            'donor' => $short,
+            'shelf_mark' => $short,
+            'wchn_id' => $short,
+        ];
+    }
+
+    private function deleteImage(Manuscript $manuscript): void
+    {
+        if ($manuscript->image && Storage::disk('public')->exists($manuscript->image)) {
+            Storage::disk('public')->delete($manuscript->image);
+        }
     }
 }

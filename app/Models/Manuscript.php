@@ -18,5 +18,14 @@ class Manuscript extends Model
         'subject',
         'collection',
         'script',
+        'writing_Support',
+        'dimensions',
+        'scribe',
+        'date',
+        'place_of_creation',
+        'donor',
+        'shelf_mark',
+        'wchn_id',
+        'colophon',
     ];
 }

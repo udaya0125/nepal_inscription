@@ -23,6 +23,15 @@ return new class extends Migration
             $table->string('subject')->nullable();
             $table->string('collection')->nullable();
             $table->string('script')->nullable();
+            $table->string('writing_Support')->nullable();
+            $table->string('dimensions')->nullable();
+            $table->string('scribe')->nullable();
+            $table->string('date')->nullable();
+            $table->string('place_of_creation')->nullable();
+            $table->string('donor')->nullable();
+            $table->string('shelf_mark')->nullable();
+            $table->string('wchn_id')->nullable();
+            $table->longText('colophon')->nullable();
             $table->timestamps();
         });
     }
