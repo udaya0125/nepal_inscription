@@ -55,7 +55,6 @@ const Manuscripts = () => {
     const [showForm, setShowForm] = useState(false);
     const [loading, setLoading] = useState(true);
 
-    // View details popup state
     const [viewingManuscript, setViewingManuscript] = useState(null);
 
     // Server pagination state
@@ -186,6 +185,14 @@ const Manuscripts = () => {
                 accessor: "title",
                 Cell: ({ value }) => (
                     <span className="font-medium text-gray-800">{value}</span>
+                ),
+            },
+
+            {
+                Header: "WHCN ID",
+                accessor: "wchn_id",
+                Cell: ({ value }) => (
+                    <span className="font-medium text-gray-800">{value || "—"}</span>
                 ),
             },
             {
